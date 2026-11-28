@@ -80,8 +80,8 @@ const store = {
 let cart = store.get('lr_cart', []);
 let rates = { ...FALLBACK_RATES };
 let rateSource = 'fallback table (22 Oct 2026)';
-let currency = store.get('lr_currency', null) || detectCurrency();
-let region = store.get('lr_region', null) || ({ NGN: 'NG', GBP: 'UK', EUR: 'EU', USD: 'US' }[detectCurrency()] || 'ROW');
+let currency = store.get('lr_currency', null) || 'NGN';
+let region = store.get('lr_region', null) || ({ NGN: 'NG', GBP: 'UK', EUR: 'EU', USD: 'US' }[currency] || 'NG');
 
 function detectCurrency() {
   try {
@@ -182,6 +182,18 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let toastT; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1800); }
 const ngnNote = () => `<p class="pay-note">Prices are shown in your chosen currency. You pay in Nigerian Naira (NGN) through Paystack, and your bank converts the amount.</p>`;
+function placeName(r) {
+  return ({ US: 'the United States', UK: 'the United Kingdom', EU: 'the European Union', NG: 'Nigeria', ROW: 'the rest of the world' })[r];
+}
+function shipDestinations(p) {
+  return Object.keys(REGIONS).filter(r => surchargeIn(p, r) != null);
+}
+function shipWarn(p, reg = region) {
+  if (surchargeIn(p, reg) != null) return '';
+  const dest = shipDestinations(p).map(placeName);
+  const where = dest.length === 1 ? dest[0] : dest.slice(0, -1).join(', ') + ' and ' + dest.slice(-1);
+  return `<div class="ship-warn" role="status">This item isn't available for shipping to ${placeName(reg)}. It ships to ${where} only. You can choose another country at checkout.</div>`;
+}
 // Grey tags, only where true: notes for China-made / US-only items.
 function tags(p) {
   const t = [];
@@ -259,6 +271,7 @@ function vProduct(slug) {
       ${opts.map(([k, vals]) => `<div class="opt"><label>${esc(k)}</label><div class="sizes" data-opt="${esc(k)}">${vals.map(v => `<button type="button" class="sz" data-v="${esc(v)}">${esc(v)}</button>`).join('')}</div></div>`).join('')}
       <div class="opt"><label>Quantity</label><div class="qty"><button type="button" id="qm" aria-label="Decrease">−</button><span id="qv">1</span><button type="button" id="qp" aria-label="Increase">+</button></div></div>
       <div id="optErr" class="err"></div>
+      ${shipWarn(p)}
       <div class="actbar"><div class="ab-price"><span class="small">Price</span><b>${fmt(priceIn(p))}</b></div><button type="button" class="wish${wish.get().includes(p.id) ? ' on' : ''}" id="wishBtn" aria-label="Save to wishlist" aria-pressed="${wish.get().includes(p.id)}">${HEART}</button><button type="button" class="add" id="addBtn">Add to Cart</button></div>
       ${whyHTML(p)}
       <dl class="dl">
@@ -476,7 +489,7 @@ function vAbout() {
   <p>Reviews coming soon from our first customers.</p>
   <p><a class="btn" href="#/all">Browse all products</a> <a class="btn ghost" href="#/faq">Questions &amp; answers</a></p></article>`;
 }
-const shipCostText = () => `Standard shipping to the <b>United States</b> is included in every price. For the <b>UK, the EU, Nigeria and the rest of the world</b>, a shipping fee is added for each item at checkout. It covers the difference between that region's shipping rate and the US rate, and it is shown on every product page before you add to cart. For some items going to the UK the fee is zero. Two items (the oval necklace and the tumbler) can only be delivered in the US, and checkout tells you if something can't go to your country.`;
+const shipCostText = () => `Standard shipping to the <b>United States</b> is included in every price. For the <b>UK, the EU, Nigeria and the rest of the world</b>, a shipping fee is added for each item at checkout. It covers the difference between that region's shipping rate and the US rate, and it is shown on every product page before you add to cart. For some items going to the UK the fee is zero. Three items have limited delivery: the oval necklace and the tumbler ship to the US only, and the wireless earbuds ship to the US and UK only. Each product page shows a clear note if an item can't ship to your country.`;
 const returnsText = () => `Every item is made to order, so we can't take returns or exchanges for change of mind or the wrong size; please check the size chart on each product page first. If your item arrives <b>damaged, misprinted or faulty</b>, email <a href="mailto:${OWNER_EMAIL}">${OWNER_EMAIL}</a> within <b>30 days of delivery</b> with your Paystack reference and a clear photo. We'll arrange a free replacement or a refund, and you don't need to send the item back.`;
 function vShipping() {
   return `<article class="page"><h1>Shipping &amp; Returns</h1>

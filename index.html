@@ -1,45 +1,78 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lila Ridge — Everyday clothes & accessories</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lila Ridge — Everyday clothes &amp; accessories, printed to order</title>
+<meta name="description" content="Lila Ridge is a small independent brand from Nigeria: everyday clothes, bags, accessories and home goods for women, men and kids, each printed to order. Prices shown in your currency, paid in Naira through Paystack.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://lila-ridge.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lila-ridge.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Lila Ridge — Everyday clothes &amp; accessories, printed to order">
+<meta property="og:description" content="Everyday clothes and accessories for women, men and kids, printed to order by Lila Ridge, a small independent brand from Nigeria.">
+<meta property="og:image" content="https://lila-ridge.vercel.app/images/hero-women-hs.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="images/brand/v14/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="images/brand/v14/favicon-16.png">
+<link rel="icon" type="image/png" sizes="64x64" href="images/brand/v14/favicon-64.png">
+<link rel="apple-touch-icon" href="images/brand/v14/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="images/brand/v14/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="images/brand/v14/icon-512.png">
+<link rel="preload" as="image" href="images/hero-women-hs.webp">
+<link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <div class="announcement">Printed to order • Free shipping over $75</div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr" id="hdr">
+  <div class="ship-bar" role="note"><span>Shipping to the USA • UK • Canada.</span> <span>US/UK: about 5–8 days | Canada: 2–4 weeks.</span></div>
+  <div class="hdr-row">
+    <a href="#/" class="logo" aria-label="Lila Ridge home"><img src="images/brand/v14/logo-B-ink.webp" alt="Lila Ridge" width="172" height="48"></a>
+    <form class="search" id="searchForm" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search" aria-label="Search products" autocomplete="off">
+    </form>
+    <a class="hdr-ic" href="#/saved" aria-label="Saved items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.7 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4Z"/></svg></a>
+    <select id="currency" class="cur" aria-label="Currency">
+      <option value="USD">$ USD</option><option value="NGN">₦ NGN</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="JPY">¥ JPY</option>
+    </select>
+    <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span class="badge" id="cartCount">0</span>
+    </button>
+  </div>
+  <nav class="chips" id="chips" aria-label="Categories"></nav>
+</header>
 
-  <header>
-    <div class="header-inner">
-      <a href="/" class="logo">Lila Ridge</a>
-      <nav>
-        <a href="#new">New</a>
-        <a href="#women">Women</a>
-        <a href="#men">Men</a>
-        <a href="#kids">Kids</a>
-        <a href="#home">Home</a>
-      </nav>
-      <input type="search" id="search" placeholder="Search">
-    </div>
-  </header>
+<main id="main" tabindex="-1"></main>
 
-  <main>
-    <section class="hero">
-      <h1>Everyday items<br>made for you</h1>
-      <p>Clothes and accessories, printed to order.</p>
-      <a href="#products" class="btn">Shop now</a>
-    </section>
+<footer class="ftr">
+  <img src="images/brand/v14/logo-A-ink.webp" alt="Lila Ridge, everyday goods" width="132" height="110" loading="lazy">
+  <nav>
+    <a href="#/about">About</a><a href="#/orders">Track an order</a><a href="#/saved">Saved</a><a href="#/shipping">Shipping &amp; Returns</a><a href="#/faq">FAQ</a><a href="#/contact">Contact</a><a href="#/categories">All categories</a>
+  </nav>
+  <p class="pay-note">Prices are shown in your chosen currency and charged in Nigerian Naira (NGN) through Paystack.</p>
+  <p class="small">© <span id="yr"></span> Lila Ridge. All items are printed on demand.</p>
+</footer>
 
-    <section id="products" class="section">
-      <div class="grid" id="product-grid"></div>
-    </section>
-  </main>
+<nav class="bnav" aria-label="Main">
+  <a href="#/" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z"/></svg><span>Home</span></a>
+  <a href="#/search" data-nav="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span></a>
+  <a href="#/categories" data-nav="categories"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg><span>Categories</span></a>
+  <a href="#/orders" data-nav="orders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg><span>Orders</span></a>
+  <a href="#/cart" data-nav="bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span>Bag</span><span class="badge" id="cartCount2">0</span></a>
+</nav>
 
-  <footer>
-    <p>Printed to order • 2–7 business days production, then shipping.</p>
-    <p>© 2026 Lila Ridge</p>
-  </footer>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart" aria-hidden="true">
+  <div class="drawer-hd"><h2>Your cart</h2><button class="x" id="drawerClose" aria-label="Close cart">×</button></div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-ft" id="drawerFt"></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js"></script>
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>

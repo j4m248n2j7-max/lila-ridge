@@ -1,0 +1,4 @@
+{
+  "_how_to": "Owner: add one entry per paid order, keyed by the exact Paystack reference. status must be one of: placed, making, shipped, delivered. tracking_url must start with https://. Do NOT put names, emails, phone numbers or addresses here: this file is public. Then redeploy. See orders-checklist.md.",
+  "orders": {}
+}

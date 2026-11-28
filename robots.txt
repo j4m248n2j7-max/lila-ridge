@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /social-media/
 
 Sitemap: https://lila-ridge.vercel.app/sitemap.xml

@@ -1006,20 +1006,20 @@ window.LR_PRODUCTS = [
     "hex": "#efe6d2",
     "image": "images/products/p11-natural-m-v7-hs.webp",
     "thumb": "images/products/p11-natural-m-sm-v7-hs.webp",
-    "pimg": "images/products/p11-natural-c14.webp",
-    "pthumb": "images/products/p11-natural-sm-c14.webp"
+    "pimg": "images/products/p11-natural-c15.webp",
+    "pthumb": "images/products/p11-natural-sm-c15.webp"
    },
    {
     "name": "Black",
     "hex": "#1a1a1a",
     "image": "images/products/p11-m-v7-hs.webp",
     "thumb": "images/products/p11-m-sm-v7-hs.webp",
-    "pimg": "images/products/p11-v7-c14.webp",
-    "pthumb": "images/products/p11-v7-sm-c14.webp"
+    "pimg": "images/products/p11-v7-c15.webp",
+    "pthumb": "images/products/p11-v7-sm-c15.webp"
    }
   ],
-  "pimg": "images/products/p11-natural-c14.webp",
-  "pthumb": "images/products/p11-natural-sm-c14.webp",
+  "pimg": "images/products/p11-natural-c15.webp",
+  "pthumb": "images/products/p11-natural-sm-c15.webp",
   "aud": [
    "unisex"
   ],
@@ -1113,49 +1113,49 @@ window.LR_PRODUCTS = [
   "color": "Blush Pink",
   "description": "Slim phone case in glossy Lexan polycarbonate. Impact resistant and supports wireless charging. Printed with the Lila Ridge emblem. Choose your exact phone model.",
   "shipsFrom": "United States",
-  "image": "images/products/p14-pink-m-v7-c14.webp",
-  "thumb": "images/products/p14-pink-m-sm-v7-c14.webp",
+  "image": "images/products/p14-pink-m-v7-c15.webp",
+  "thumb": "images/products/p14-pink-m-sm-v7-c15.webp",
   "base": "Slim Phone Cases — Generic brand",
   "colors": [
    {
     "name": "Blush Pink",
     "hex": "#f4c2c2",
-    "image": "images/products/p14-pink-m-v7-c14.webp",
+    "image": "images/products/p14-pink-m-v7-c15.webp",
     "studio": true,
-    "thumb": "images/products/p14-pink-m-sm-v7-c14.webp",
-    "pimg": "images/products/p14-pink-c14.webp",
-    "pthumb": "images/products/p14-pink-sm-c14.webp"
+    "thumb": "images/products/p14-pink-m-sm-v7-c15.webp",
+    "pimg": "images/products/p14-pink-c15.webp",
+    "pthumb": "images/products/p14-pink-sm-c15.webp"
    },
    {
     "name": "Lilac",
     "hex": "#cdb7e6",
-    "image": "images/products/p14-lilac-m-v7-c14.webp",
+    "image": "images/products/p14-lilac-m-v7-c15.webp",
     "studio": true,
-    "thumb": "images/products/p14-lilac-m-sm-v7-c14.webp",
-    "pimg": "images/products/p14-lilac-c14.webp",
-    "pthumb": "images/products/p14-lilac-sm-c14.webp"
+    "thumb": "images/products/p14-lilac-m-sm-v7-c15.webp",
+    "pimg": "images/products/p14-lilac-c15.webp",
+    "pthumb": "images/products/p14-lilac-sm-c15.webp"
    },
    {
     "name": "Cream",
     "hex": "#f3e9d2",
-    "image": "images/products/p14-cream-m-v7-c14.webp",
+    "image": "images/products/p14-cream-m-v7-c15.webp",
     "studio": true,
-    "thumb": "images/products/p14-cream-m-sm-v7-c14.webp",
-    "pimg": "images/products/p14-cream-c14.webp",
-    "pthumb": "images/products/p14-cream-sm-c14.webp"
+    "thumb": "images/products/p14-cream-m-sm-v7-c15.webp",
+    "pimg": "images/products/p14-cream-c15.webp",
+    "pthumb": "images/products/p14-cream-sm-c15.webp"
    },
    {
     "name": "White",
     "hex": "#ffffff",
-    "image": "images/products/p14-white-m-v7-c14.webp",
+    "image": "images/products/p14-white-m-v7-c15.webp",
     "studio": true,
-    "thumb": "images/products/p14-white-m-sm-v7-c14.webp",
-    "pimg": "images/products/p14-white-c14.webp",
-    "pthumb": "images/products/p14-white-sm-c14.webp"
+    "thumb": "images/products/p14-white-m-sm-v7-c15.webp",
+    "pimg": "images/products/p14-white-c15.webp",
+    "pthumb": "images/products/p14-white-sm-c15.webp"
    }
   ],
-  "pimg": "images/products/p14-pink-c14.webp",
-  "pthumb": "images/products/p14-pink-sm-c14.webp",
+  "pimg": "images/products/p14-pink-c15.webp",
+  "pthumb": "images/products/p14-pink-sm-c15.webp",
   "aud": [
    "unisex"
   ],
@@ -1362,40 +1362,40 @@ window.LR_PRODUCTS = [
   "color": "White",
   "description": "White ceramic mug, 11 oz (0.33 l), with a C-handle and glossy finish. Lead and BPA free. Printed with the Lila Ridge logo; white, or with a pink or sage colour wrap.",
   "shipsFrom": "United States",
-  "image": "images/products/p19-white-m-v7-c14.webp",
-  "thumb": "images/products/p19-white-m-sm-v7-c14.webp",
+  "image": "images/products/p19-white-m-v7-c15.webp",
+  "thumb": "images/products/p19-white-m-sm-v7-c15.webp",
   "base": "Ceramic Mug, (11oz, 15oz) — Generic brand",
   "colors": [
    {
     "name": "White",
     "hex": "#ffffff",
-    "image": "images/products/p19-white-m-v7-c14.webp",
+    "image": "images/products/p19-white-m-v7-c15.webp",
     "studio": true,
-    "thumb": "images/products/p19-white-m-sm-v7-c14.webp",
-    "pimg": "images/products/p19-white-c14.webp",
-    "pthumb": "images/products/p19-white-sm-c14.webp"
+    "thumb": "images/products/p19-white-m-sm-v7-c15.webp",
+    "pimg": "images/products/p19-white-c15.webp",
+    "pthumb": "images/products/p19-white-sm-c15.webp"
    },
    {
     "name": "Pink wrap",
     "hex": "#f4c2c2",
-    "image": "images/products/p19-blush-m-v7-c14.webp",
+    "image": "images/products/p19-blush-m-v7-c15.webp",
     "studio": true,
-    "thumb": "images/products/p19-blush-m-sm-v7-c14.webp",
-    "pimg": "images/products/p19-blush-c14.webp",
-    "pthumb": "images/products/p19-blush-sm-c14.webp"
+    "thumb": "images/products/p19-blush-m-sm-v7-c15.webp",
+    "pimg": "images/products/p19-blush-c15.webp",
+    "pthumb": "images/products/p19-blush-sm-c15.webp"
    },
    {
     "name": "Sage wrap",
     "hex": "#a9bfa0",
-    "image": "images/products/p19-sage-m-v7-c14.webp",
+    "image": "images/products/p19-sage-m-v7-c15.webp",
     "studio": true,
-    "thumb": "images/products/p19-sage-m-sm-v7-c14.webp",
-    "pimg": "images/products/p19-sage-c14.webp",
-    "pthumb": "images/products/p19-sage-sm-c14.webp"
+    "thumb": "images/products/p19-sage-m-sm-v7-c15.webp",
+    "pimg": "images/products/p19-sage-c15.webp",
+    "pthumb": "images/products/p19-sage-sm-c15.webp"
    }
   ],
-  "pimg": "images/products/p19-white-c14.webp",
-  "pthumb": "images/products/p19-white-sm-c14.webp",
+  "pimg": "images/products/p19-white-c15.webp",
+  "pthumb": "images/products/p19-white-sm-c15.webp",
   "aud": [
    "unisex"
   ],
@@ -1417,22 +1417,22 @@ window.LR_PRODUCTS = [
   "color": "Pink",
   "description": "16 oz tumbler in BPA-free acrylic with a matching lid and straw. Printed with the stacked Lila Ridge logo. Hand wash only. US delivery only.",
   "shipsFrom": "United States",
-  "image": "images/products/p20-pink-m-v7-c14.webp",
-  "thumb": "images/products/p20-pink-m-sm-v7-c14.webp",
+  "image": "images/products/p20-pink-m-v7-c15.webp",
+  "thumb": "images/products/p20-pink-m-sm-v7-c15.webp",
   "base": "Sunsplash Tumbler with Straw, 16oz — Generic brand",
   "colors": [
    {
     "name": "Pink",
     "hex": "#f7b9c8",
-    "image": "images/products/p20-pink-m-v7-c14.webp",
+    "image": "images/products/p20-pink-m-v7-c15.webp",
     "studio": true,
-    "thumb": "images/products/p20-pink-m-sm-v7-c14.webp",
-    "pimg": "images/products/p20-pink-c14.webp",
-    "pthumb": "images/products/p20-pink-sm-c14.webp"
+    "thumb": "images/products/p20-pink-m-sm-v7-c15.webp",
+    "pimg": "images/products/p20-pink-c15.webp",
+    "pthumb": "images/products/p20-pink-sm-c15.webp"
    }
   ],
-  "pimg": "images/products/p20-pink-c14.webp",
-  "pthumb": "images/products/p20-pink-sm-c14.webp",
+  "pimg": "images/products/p20-pink-c15.webp",
+  "pthumb": "images/products/p20-pink-sm-c15.webp",
   "aud": [
    "unisex"
   ],
@@ -1454,22 +1454,22 @@ window.LR_PRODUCTS = [
   "color": "Clear",
   "description": "Kensington 20 oz (0.6 l) sport bottle in single-wall Tritan plastic. Screw-on, spill-resistant lid with straw; carabiner-hook friendly. Shatter, stain and odour resistant, BPA free. Printed with the stacked Lila Ridge logo.",
   "shipsFrom": "United States",
-  "image": "images/products/p21-clear-m-v7-c14.webp",
-  "thumb": "images/products/p21-clear-m-sm-v7-c14.webp",
+  "image": "images/products/p21-clear-m-v7-c15.webp",
+  "thumb": "images/products/p21-clear-m-sm-v7-c15.webp",
   "base": "Kensington Tritan™ Sport Bottle, 20oz — Generic brand",
   "colors": [
    {
     "name": "Clear",
     "hex": "#eef6f7",
-    "image": "images/products/p21-clear-m-v7-c14.webp",
+    "image": "images/products/p21-clear-m-v7-c15.webp",
     "studio": true,
-    "thumb": "images/products/p21-clear-m-sm-v7-c14.webp",
-    "pimg": "images/products/p21-clear-v5-c14.webp",
-    "pthumb": "images/products/p21-clear-sm-v5-c14.webp"
+    "thumb": "images/products/p21-clear-m-sm-v7-c15.webp",
+    "pimg": "images/products/p21-clear-v5-c15.webp",
+    "pthumb": "images/products/p21-clear-sm-v5-c15.webp"
    }
   ],
-  "pimg": "images/products/p21-clear-v5-c14.webp",
-  "pthumb": "images/products/p21-clear-sm-v5-c14.webp",
+  "pimg": "images/products/p21-clear-v5-c15.webp",
+  "pthumb": "images/products/p21-clear-sm-v5-c15.webp",
   "aud": [
    "unisex"
   ],
@@ -1642,22 +1642,22 @@ window.LR_PRODUCTS = [
   "color": "Blush Pink",
   "description": "Arctic fleece blanket in 100% polyester fleece (315 gsm), one-sided print. Blush pink with the Lila Ridge logo.",
   "shipsFrom": "United States",
-  "image": "images/products/p24-pink-m-v7-c14.webp",
-  "thumb": "images/products/p24-pink-m-sm-v7-c14.webp",
+  "image": "images/products/p24-pink-m-v7-c15.webp",
+  "thumb": "images/products/p24-pink-m-sm-v7-c15.webp",
   "base": "Arctic Fleece Blanket — Generic brand",
   "colors": [
    {
     "name": "Blush Pink",
     "hex": "#f4c2c2",
-    "image": "images/products/p24-pink-m-v7-c14.webp",
+    "image": "images/products/p24-pink-m-v7-c15.webp",
     "studio": true,
-    "thumb": "images/products/p24-pink-m-sm-v7-c14.webp",
-    "pimg": "images/products/p24-pink-c14.webp",
-    "pthumb": "images/products/p24-pink-sm-c14.webp"
+    "thumb": "images/products/p24-pink-m-sm-v7-c15.webp",
+    "pimg": "images/products/p24-pink-c15.webp",
+    "pthumb": "images/products/p24-pink-sm-c15.webp"
    }
   ],
-  "pimg": "images/products/p24-pink-c14.webp",
-  "pthumb": "images/products/p24-pink-sm-c14.webp",
+  "pimg": "images/products/p24-pink-c15.webp",
+  "pthumb": "images/products/p24-pink-sm-c15.webp",
   "aud": [
    "unisex"
   ],
@@ -2331,22 +2331,22 @@ window.LR_PRODUCTS = [
   "color": "Lilac",
   "description": "Flat zip cosmetic bag in 100% canvas with a thermochromic (heat-reactive) print that changes colour when warmed. Printed with the Lila Ridge logo on both sides. Made and shipped from China.",
   "shipsFrom": "China",
-  "image": "images/products/p31-lilac-m-v7-c14.webp",
-  "thumb": "images/products/p31-lilac-m-sm-v7-c14.webp",
+  "image": "images/products/p31-lilac-m-v7-c15.webp",
+  "thumb": "images/products/p31-lilac-m-sm-v7-c15.webp",
   "base": "Thermochromic Cosmetic Bag — Generic brand",
   "colors": [
    {
     "name": "Lilac",
     "hex": "#c9b3e6",
-    "image": "images/products/p31-lilac-m-v7-c14.webp",
+    "image": "images/products/p31-lilac-m-v7-c15.webp",
     "studio": true,
-    "thumb": "images/products/p31-lilac-m-sm-v7-c14.webp",
-    "pimg": "images/products/p31-lilac-c14.webp",
-    "pthumb": "images/products/p31-lilac-sm-c14.webp"
+    "thumb": "images/products/p31-lilac-m-sm-v7-c15.webp",
+    "pimg": "images/products/p31-lilac-c15.webp",
+    "pthumb": "images/products/p31-lilac-sm-c15.webp"
    }
   ],
-  "pimg": "images/products/p31-lilac-c14.webp",
-  "pthumb": "images/products/p31-lilac-sm-c14.webp",
+  "pimg": "images/products/p31-lilac-c15.webp",
+  "pthumb": "images/products/p31-lilac-sm-c15.webp",
   "aud": [
    "women"
   ],
@@ -2408,22 +2408,22 @@ window.LR_PRODUCTS = [
   "color": "Holographic",
   "description": "Holographic makeup bag in waterproof, wipe-clean PVC, 9.25 × 3.15 × 5.91 in (23.5 × 8 × 15 cm). Printed with the Lila Ridge logo. Made and shipped from China.",
   "shipsFrom": "China",
-  "image": "images/products/p33-holo-m-v7-c14.webp",
-  "thumb": "images/products/p33-holo-m-sm-v7-c14.webp",
+  "image": "images/products/p33-holo-m-v7-c15.webp",
+  "thumb": "images/products/p33-holo-m-sm-v7-c15.webp",
   "base": "Holographic Makeup Bag — Generic brand",
   "colors": [
    {
     "name": "Holographic",
     "hex": "#e6d9f5",
-    "image": "images/products/p33-holo-m-v7-c14.webp",
+    "image": "images/products/p33-holo-m-v7-c15.webp",
     "studio": true,
-    "thumb": "images/products/p33-holo-m-sm-v7-c14.webp",
-    "pimg": "images/products/p33-holo-c14.webp",
-    "pthumb": "images/products/p33-holo-sm-c14.webp"
+    "thumb": "images/products/p33-holo-m-sm-v7-c15.webp",
+    "pimg": "images/products/p33-holo-c15.webp",
+    "pthumb": "images/products/p33-holo-sm-c15.webp"
    }
   ],
-  "pimg": "images/products/p33-holo-c14.webp",
-  "pthumb": "images/products/p33-holo-sm-c14.webp",
+  "pimg": "images/products/p33-holo-c15.webp",
+  "pthumb": "images/products/p33-holo-sm-c15.webp",
   "aud": [
    "women"
   ],
@@ -2599,22 +2599,22 @@ window.LR_PRODUCTS = [
   "color": "Pink",
   "description": "Polyester satin pillowcase in soft pink with a 3.25 in (8.25 cm) hemmed cuff. Dye-sublimation print on both sides with the Lila Ridge logo.",
   "shipsFrom": "United States",
-  "image": "images/products/p38-pink-m-v7-c14.webp",
-  "thumb": "images/products/p38-pink-m-sm-v7-c14.webp",
+  "image": "images/products/p38-pink-m-v7-c15.webp",
+  "thumb": "images/products/p38-pink-m-sm-v7-c15.webp",
   "base": "Satin Pillowcase",
   "colors": [
    {
     "name": "Pink",
     "hex": "#f4c2c2",
-    "image": "images/products/p38-pink-m-v7-c14.webp",
+    "image": "images/products/p38-pink-m-v7-c15.webp",
     "studio": true,
-    "thumb": "images/products/p38-pink-m-sm-v7-c14.webp",
-    "pimg": "images/products/p38-pink-c14.webp",
-    "pthumb": "images/products/p38-pink-sm-c14.webp"
+    "thumb": "images/products/p38-pink-m-sm-v7-c15.webp",
+    "pimg": "images/products/p38-pink-c15.webp",
+    "pthumb": "images/products/p38-pink-sm-c15.webp"
    }
   ],
-  "pimg": "images/products/p38-pink-c14.webp",
-  "pthumb": "images/products/p38-pink-sm-c14.webp",
+  "pimg": "images/products/p38-pink-c15.webp",
+  "pthumb": "images/products/p38-pink-sm-c15.webp",
   "aud": [
    "women"
   ],

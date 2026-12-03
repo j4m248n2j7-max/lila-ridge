@@ -7,6 +7,8 @@
 const PAYSTACK_PUBLIC_KEY = 'pk_live_ac43a76e999b4f184de0de39979ba791a3ec7b11';
 // Used while the key above is still the placeholder: checkout button links to the existing Paystack storefront.
 const FALLBACK_STORE_URL = 'https://paystack.shop/lilaridge';
+// First-order discount codes (percent off the PRODUCT subtotal, not shipping). Applied in the browser only, so it is not tamper-proof.
+const DISCOUNTS = { FIRST10: { pct: 10, label: '10% off' } };
 const OWNER_EMAIL = 'praiseamos389@gmail.com';
 // Rate used to turn USD shipping surcharges into the NGN amount actually charged.
 // Same rate used for the NGN product prices in catalog-plan.csv (CBN official, 22 Oct 2026).
@@ -78,6 +80,8 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
 };
 let cart = store.get('lr_cart', []);
+let promo = store.get('lr_promo', ''); if (!DISCOUNTS[promo]) promo = '';
+let promoMsg = '';
 let rates = { ...FALLBACK_RATES };
 let rateSource = 'fallback table (22 Oct 2026)';
 let currency = store.get('lr_currency', null) || 'NGN';
@@ -172,7 +176,10 @@ function totals(reg = region) {
     if (sN == null) { blocked.push(p); continue; }
     shipNGN += sN * i.qty; ship += surchargeIn(p, reg) * i.qty;
   }
-  return { subNGN, shipNGN, totalNGN: subNGN + shipNGN, sub: roundTo(sub, currency), ship: roundTo(ship, currency), total: roundTo(sub + ship, currency), blocked, count: cart.reduce((a, i) => a + i.qty, 0) };
+  const pct = promo && DISCOUNTS[promo] ? DISCOUNTS[promo].pct : 0;
+  const discNGN = Math.round(subNGN * pct / 100);               // whole naira, on products only
+  const disc = !pct ? 0 : currency === 'NGN' ? discNGN : Math.min(roundTo(sub * pct / 100, currency), roundTo(sub, currency));
+  return { subNGN, shipNGN, discNGN, disc, promo: pct ? promo : '', totalNGN: subNGN + shipNGN - discNGN, sub: roundTo(sub, currency), ship: roundTo(ship, currency), total: currency === 'NGN' ? subNGN + shipNGN - discNGN : roundTo(sub + ship - disc, currency), blocked, count: cart.reduce((a, i) => a + i.qty, 0) };
 }
 function updateCount() { const n = cart.reduce((a, i) => a + i.qty, 0); for (const id of ['cartCount', 'cartCount2']) { const el = document.getElementById(id); if (el) { el.textContent = n; el.style.display = n ? '' : 'none'; } } }
 const optStr = o => Object.entries(o || {}).map(([k, v]) => `${k}: ${v}`).join(', ');
@@ -392,7 +399,11 @@ function renderSummary() {
   const keyless = PAYSTACK_PUBLIC_KEY === 'PASTE_PK_LIVE_HERE' || !/^pk_(live|test)_/.test(PAYSTACK_PUBLIC_KEY);
   el.innerHTML = `<h2>Order summary · ${REGIONS[region].name}</h2>
     ${cart.map(i => { const p = byId(i.id); return p ? `<div class="tot sm"><span>${i.qty} × ${esc(p.name)}</span><span>${fmt(priceIn(p) * i.qty)}</span></div>` : ''; }).join('')}
+    <form class="promo" id="promoForm" novalidate><label for="promoIn" class="small">Discount code</label>
+      <div class="promo-row"><input id="promoIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="FIRST10" value="${esc(promo)}"${promo ? ' readonly' : ''}>${promo ? '<button type="button" class="btn ghost sm" id="promoRm">Remove</button>' : '<button type="submit" class="btn ghost sm">Apply</button>'}</div>
+      <p class="small ${promo ? 'promo-ok' : 'promo-msg'}" id="promoMsg" role="status">${promo ? esc(promo) + ' applied: ' + DISCOUNTS[promo].label + ' your items.' : esc(promoMsg || 'First order? Use FIRST10 for 10% off.')}</p></form>
     <div style="margin-top:10px"><div class="tot"><span>Subtotal</span><span>${fmt(t.sub)}</span></div>
+    ${t.discNGN ? `<div class="tot disc"><span>Discount ${esc(t.promo)} (${DISCOUNTS[t.promo].label})</span><span>−${fmt(t.disc)}</span></div>` : ''}
     <div class="tot"><span>Shipping to ${REGIONS[region].name}</span><span>${t.blocked.length ? '—' : t.ship ? fmt(t.ship) : 'Included'}</span></div>
     <div class="tot big"><span>Total</span><span>${fmt(t.total)}</span></div>
     ${currency !== 'NGN' ? `<div class="tot"><span class="small">You will be charged</span><b>${fmt(t.totalNGN, 'NGN')}</b></div>` : ''}</div>
@@ -402,7 +413,11 @@ function renderSummary() {
     ${t.blocked.length ? `<p class="err">${t.blocked.map(p => esc(p.name)).join(', ')} can't be delivered to ${REGIONS[region].name}. Please remove ${t.blocked.length > 1 ? 'them' : 'it'} to continue.</p>` : ''}
     <div id="coErr" class="err"></div>
     ${keyless
-      ? `<a class="btn gold block" id="payBtn" href="${FALLBACK_STORE_URL}" target="_blank" rel="noopener">Continue to Lila Ridge Paystack store</a><p class="small">Online checkout here is being set up. You'll finish your order on our Paystack storefront — please re-select the same items there.</p>`
+      ? `<div class="fb-note"><b>Pay ${fmt(t.totalNGN, 'NGN')} on our Paystack store</b>
+        <p class="small">Open the page below, enter the amount <b>${fmt(t.totalNGN, 'NGN')}</b>, and paste this in the payment note so we know what to make:</p>
+        <textarea id="fbNote" readonly rows="4">${esc(orderNote(t))}</textarea>
+        <button type="button" class="btn ghost sm" id="fbCopy">Copy order note</button></div>
+      <a class="btn gold block" id="payBtn" href="${FALLBACK_STORE_URL}" target="_blank" rel="noopener">Continue to Lila Ridge Paystack store</a><p class="small">Online card checkout here is being set up, so you'll finish on our Paystack storefront.</p>`
       : `<button class="btn gold block" id="payBtn" ${t.blocked.length ? 'disabled' : ''}>Pay ${fmt(t.totalNGN, 'NGN')} securely</button><p class="small">Secured by Paystack. Visa and Mastercard accepted; in Nigeria you can also pay by bank transfer or USSD.</p>`}
     ${ngnNote()}`;
   const bag = $('#bagRows'); if (bag) { bag.innerHTML = cart.map(i => lineHTML(i, region)).join('');
@@ -412,6 +427,22 @@ function renderSummary() {
     $('#cobarBtn').onclick = () => { const pb = $('#payBtn'); const f = $('#coForm'); const d = Object.fromEntries(new FormData(f)); const miss = ['fn', 'ln', 'em', 'ph', 'country', 'a1', 'city', 'state'].filter(k => !String(d[k] || '').trim());
       if (miss.length || keyless) { (miss.length ? f : pb).scrollIntoView({ behavior: 'smooth', block: 'start' }); if (miss.length) setTimeout(() => f.querySelector('#' + miss[0]).focus(), 350); if (keyless && !miss.length) pb.click(); return; } pb.click(); }; }
   if (!keyless) $('#payBtn').onclick = pay;
+  const pf = $('#promoForm');
+  if (pf) pf.onsubmit = e => { e.preventDefault(); applyPromo($('#promoIn').value); };
+  const pr = $('#promoRm'); if (pr) pr.onclick = () => { promo = ''; promoMsg = ''; store.set('lr_promo', ''); renderSummary(); };
+  const fc = $('#fbCopy'); if (fc) fc.onclick = () => { const n = $('#fbNote'); n.select(); try { navigator.clipboard.writeText(n.value); } catch (e) { document.execCommand('copy'); } toast('Order note copied'); };
+}
+function applyPromo(raw) {
+  const code = String(raw || '').trim().toUpperCase();
+  if (!code) { promoMsg = 'Enter a code, e.g. FIRST10.'; renderSummary(); return; }
+  if (!DISCOUNTS[code]) { promoMsg = 'Sorry, that code isn\'t valid.'; renderSummary(); return; }
+  if (store.get('lr_promo_used', '') === code) { promoMsg = code + ' has already been used on this device.'; renderSummary(); return; }
+  promo = code; promoMsg = ''; store.set('lr_promo', code); renderSummary();
+}
+// Plain-text order summary: used for the Paystack note (fallback) and the payment metadata.
+function orderNote(t) {
+  const lines = cart.map(i => { const p = byId(i.id); return p ? `${i.qty} x ${p.name}${optStr(i.opts) ? ' (' + optStr(i.opts) + ')' : ''}` : ''; }).filter(Boolean);
+  return lines.join('; ') + (t.discNGN ? `; code ${t.promo}` : '') + `; total ${fmt(t.totalNGN, 'NGN')}`;
 }
 function bindCart() {
   const f = $('#coForm'); if (!f) return;
@@ -442,12 +473,16 @@ async function pay() {
   const metadata = {
     custom_fields: [
       { display_name: 'Customer name', variable_name: 'customer_name', value: `${d.fn} ${d.ln}` },
+      { display_name: 'Email', variable_name: 'customer_email', value: d.em.trim() },
       { display_name: 'Phone', variable_name: 'phone', value: d.ph },
       { display_name: 'Shipping address', variable_name: 'shipping_address', value: address },
       { display_name: 'Country / region', variable_name: 'country_region', value: `${countryName} (${REGIONS[region].name})` },
       { display_name: 'Items', variable_name: 'items', value: itemsTxt },
       { display_name: 'Subtotal NGN', variable_name: 'subtotal_ngn', value: String(t.subNGN) },
       { display_name: 'Shipping NGN', variable_name: 'shipping_ngn', value: String(t.shipNGN) },
+      { display_name: 'Discount code', variable_name: 'discount_code', value: t.discNGN ? t.promo : '-' },
+      { display_name: 'Discount NGN', variable_name: 'discount_ngn', value: String(t.discNGN) },
+      { display_name: 'Total charged NGN', variable_name: 'total_ngn', value: String(t.totalNGN) },
       { display_name: 'Order note', variable_name: 'order_note', value: d.nt || '-' },
       { display_name: 'Shopper display currency', variable_name: 'display_currency', value: currency },
     ],
@@ -461,7 +496,8 @@ async function pay() {
       key: PAYSTACK_PUBLIC_KEY, email: d.em.trim(), amount: Math.round(t.totalNGN * 100), currency: 'NGN',
       firstName: d.fn, lastName: d.ln, phone: d.ph, metadata,
       onSuccess: (tx) => {
-        store.set('lr_last_order', { ref: tx.reference, totalNGN: t.totalNGN, items: metadata.cart, email: d.em, at: new Date().toISOString() });
+        if (t.discNGN) store.set('lr_promo_used', t.promo); promo = ''; store.set('lr_promo', '');
+        store.set('lr_last_order', { ref: tx.reference, totalNGN: t.totalNGN, discNGN: t.discNGN, promo: t.promo, items: metadata.cart, email: d.em, at: new Date().toISOString() });
         cart = []; saveCart(); location.hash = '#/thanks/' + encodeURIComponent(tx.reference);
       },
       onCancel: () => { btn.disabled = false; renderSummary(); toast('Payment cancelled'); },
@@ -473,7 +509,7 @@ function vThanks(ref) {
   const o = store.get('lr_last_order', null);
   return `<div class="page okbox"><div class="tick">✓</div><h1>Thank you for your order!</h1>
   <p>Your payment was received. Your Paystack reference is:</p><p><span class="ref">${esc(decodeURIComponent(ref || ''))}</span></p>
-  ${o && o.ref === decodeURIComponent(ref) ? `<p>Total charged: <b>${fmt(o.totalNGN, 'NGN')}</b>. A receipt was sent to ${esc(o.email)}.</p>` : ''}
+  ${o && o.ref === decodeURIComponent(ref) ? `<p>Total charged: <b>${fmt(o.totalNGN, 'NGN')}</b>${o.discNGN ? ` (includes ${esc(o.promo)} discount of ${fmt(o.discNGN, 'NGN')})` : ''}. A receipt was sent to ${esc(o.email)}.</p>` : ''}
   <p>Your items are made to order: production takes 2–7 business days, then shipping time depends on your region. Questions? Email <a href="mailto:${OWNER_EMAIL}?subject=Order%20${encodeURIComponent(ref || '')}">${OWNER_EMAIL}</a> with your reference.</p>
   <p><a class="btn" href="#/orders">See it in Orders</a> <a class="btn ghost" href="#/">Continue shopping</a></p></div>`;
 }

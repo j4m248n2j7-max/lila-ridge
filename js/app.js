@@ -218,10 +218,21 @@ function card(p, cn, extra = '') {
 }
 const row = (items, cols) => `<div class="hrow">${items.map((p, i) => card(p, cols && cols[i])).join('')}</div>`;
 
+function startHere() {
+  const picks = ['keychain-charm', 'kiss-cut-stickers'].map(s => P.find(p => p.slug === s)).filter(Boolean);
+  if (!picks.length) return '';
+  return `<section class="hsec start-here" aria-label="Start here">
+    <div class="sec-h"><h2>Start here</h2></div>
+    <p class="start-lead">Two of our smallest pieces, with standard US shipping included in the price.</p>
+    <div class="start-grid">${picks.map(p => card(p, '', `<div class="start-ship">Free US shipping included</div>`)).join('')}</div>
+  </section>`;
+}
+
 /* ---------- views ---------- */
 function vHome() {
   return `
   <section class="camp" aria-label="Featured looks"><div class="camp-track" id="campTrack"><div class="camp-slide"><picture><source srcset="images/hero-women-hs.webp" type="image/webp"><img src="images/hero-women-hs.jpg" alt="Three women in a white Wildflower Line tee, a lilac Her Profile tank and a white Wildflower Line tee in a light-grey studio" width="864" height="1152" fetchpriority="high"></picture><div class="camp-txt"><a class="camp-btn" href="#/s/women">Shop women</a></div></div><div class="camp-slide"><picture><source srcset="images/hero-men-hs.webp" type="image/webp"><img src="images/hero-men-hs.jpg" alt="Two men in a navy Sun Over the Ridge tee and a sand Slow Mornings hoodie in a light-grey studio" width="864" height="1152" loading="lazy"></picture><div class="camp-txt"><a class="camp-btn" href="#/s/men">Shop men</a></div></div><div class="camp-slide"><picture><source srcset="images/hero-kids-hs.webp" type="image/webp"><img src="images/hero-kids-hs.jpg" alt="A girl in a light pink Wildflower Line kids hoodie in a light-grey studio" width="864" height="1152" loading="lazy"></picture><div class="camp-txt"><a class="camp-btn" href="#/s/kids">Shop kids</a></div></div><div class="camp-slide"><picture><source srcset="images/hero-everyone-hs.webp" type="image/webp"><img src="images/hero-everyone-hs.jpg" alt="Two women in a lilac Sun Over the Ridge tee and a pink Slow Mornings hoodie in a light-grey studio" width="864" height="1152" loading="lazy"></picture><div class="camp-txt"><a class="camp-btn" href="#/s/unisex">Shop unisex</a></div></div></div><div class="camp-head"><h1>Everyday items made for you</h1><p>Clothes and accessories for women, men and kids, printed to order.</p></div><div class="camp-dots" id="campDots"><button type="button" aria-label="Show Women slide" data-camp="0" class=on></button><button type="button" aria-label="Show Men slide" data-camp="1"></button><button type="button" aria-label="Show Kids slide" data-camp="2"></button><button type="button" aria-label="Show Unisex slide" data-camp="3"></button></div></section>
+  ${startHere()}
   ${HOME_ROWS.map(r => { const items = P.filter(r.f); return items.length ? `<section class="hsec"><div class="sec-h"><h2>${r.name}</h2><a href="${r.href}" aria-label="See all ${r.name}">See all</a></div>${row(items.slice(0, 10))}</section>` : ''; }).join('')}
   ${(() => { const rv = store.get('lr_recent', []).map(byId).filter(Boolean).slice(0, 10); return rv.length ? `<section class="hsec"><div class="sec-h"><h2>Recently viewed</h2></div>${row(rv)}</section>` : ''; })()}
   <section class="hsec"><div class="sec-h"><h2>More to explore</h2></div>

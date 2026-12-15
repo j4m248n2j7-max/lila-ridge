@@ -213,8 +213,8 @@ const TRASH = '<svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><path 
 function card(p, cn, extra = '') {
   const c = cn ? (colorsOf(p).find(x => x.name === cn) || null) : null;
   const multi = (p.colors || []).length > 1; const on = wish.get().includes(p.id);
-  return `<div class="card"><div class="tile"><a class="im" href="#/p/${p.slug}"><img src="${c ? c.thumb : p.thumb}" alt="${esc(p.name)}${c ? ' in ' + esc(c.name) : ''}" loading="lazy" width="384" height="512">${tags(p)}${matchBadge(p)}</a><button type="button" class="cwish${on ? ' on' : ''}" data-wish="${p.id}" aria-label="Save ${esc(p.name)}" aria-pressed="${on}">${HEART}</button></div>
-  <div class="b"><a class="n" href="#/p/${p.slug}">${esc(p.name)}</a><div class="pr-row"><span class="price">${fmt(priceIn(p))}</span><button type="button" class="cadd" data-qadd="${p.id}" aria-label="Add ${esc(p.name)} to bag" title="Add to bag"><svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button></div>${multi ? `<div class="dots" aria-label="${p.colors.length} colours">${p.colors.map(c => `<i style="background:${c.hex}" title="${esc(c.name)}"></i>`).join('')}</div>` : ''}${extra}</div></div>`;
+  return `<div class="card"><div class="tile"><a class="im" href="#/p/${p.slug}"><img src="${c ? c.thumb : p.thumb}" alt="${esc(p.name)}${c ? ' in ' + esc(c.name) : ''}" loading="lazy" width="384" height="512">${p.isNew ? '<span class="cbadge">New</span>' : ''}${tags(p)}${matchBadge(p)}</a><button type="button" class="cwish${on ? ' on' : ''}" data-wish="${p.id}" aria-label="Save ${esc(p.name)}" aria-pressed="${on}">${HEART}</button></div>
+  <div class="b"><div class="pr-row"><span class="price">${fmt(priceIn(p))}</span><button type="button" class="cadd" data-qadd="${p.id}" aria-label="Add ${esc(p.name)} to bag" title="Add to bag"><svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button></div><a class="n" href="#/p/${p.slug}">${esc(p.name)}</a>${multi ? `<div class="dots" aria-label="${p.colors.length} colours">${p.colors.map(c => `<i style="background:${c.hex}" title="${esc(c.name)}"></i>`).join('')}</div>` : ''}${extra}</div></div>`;
 }
 const row = (items, cols) => `<div class="hrow">${items.map((p, i) => card(p, cols && cols[i])).join('')}</div>`;
 
@@ -233,7 +233,7 @@ function vHome() {
   return `
   <section class="camp" aria-label="Featured looks"><div class="camp-track" id="campTrack"><div class="camp-slide"><picture><source srcset="images/hero-women-hs.webp" type="image/webp"><img src="images/hero-women-hs.jpg" alt="Three women in a white Wildflower Line tee, a lilac Her Profile tank and a white Wildflower Line tee in a light-grey studio" width="864" height="1152" fetchpriority="high"></picture><div class="camp-txt"><a class="camp-btn" href="#/s/women">Shop women</a></div></div><div class="camp-slide"><picture><source srcset="images/hero-men-hs.webp" type="image/webp"><img src="images/hero-men-hs.jpg" alt="Two men in a navy Sun Over the Ridge tee and a sand Slow Mornings hoodie in a light-grey studio" width="864" height="1152" loading="lazy"></picture><div class="camp-txt"><a class="camp-btn" href="#/s/men">Shop men</a></div></div><div class="camp-slide"><picture><source srcset="images/hero-kids-hs.webp" type="image/webp"><img src="images/hero-kids-hs.jpg" alt="A girl in a light pink Wildflower Line kids hoodie in a light-grey studio" width="864" height="1152" loading="lazy"></picture><div class="camp-txt"><a class="camp-btn" href="#/s/kids">Shop kids</a></div></div><div class="camp-slide"><picture><source srcset="images/hero-everyone-hs.webp" type="image/webp"><img src="images/hero-everyone-hs.jpg" alt="Two women in a lilac Sun Over the Ridge tee and a pink Slow Mornings hoodie in a light-grey studio" width="864" height="1152" loading="lazy"></picture><div class="camp-txt"><a class="camp-btn" href="#/s/unisex">Shop unisex</a></div></div></div><div class="camp-head"><h1>Everyday items made for you</h1><p>Clothes and accessories for women, men and kids, printed to order.</p></div><div class="camp-dots" id="campDots"><button type="button" aria-label="Show Women slide" data-camp="0" class=on></button><button type="button" aria-label="Show Men slide" data-camp="1"></button><button type="button" aria-label="Show Kids slide" data-camp="2"></button><button type="button" aria-label="Show Unisex slide" data-camp="3"></button></div></section>
   ${startHere()}
-  ${HOME_ROWS.map(r => { const items = P.filter(r.f); return items.length ? `<section class="hsec"><div class="sec-h"><h2>${r.name}</h2><a href="${r.href}" aria-label="See all ${r.name}">See all</a></div>${row(items.slice(0, 10))}</section>` : ''; }).join('')}
+  ${HOME_ROWS.map(r => { const items = P.filter(r.f); return items.length ? `<section class="hsec"><div class="sec-h"><h2>${r.name}</h2><a href="${r.href}" aria-label="See all ${r.name}">See all</a></div><div class="grid">${items.slice(0, 10).map(p => card(p)).join('')}</div></section>` : ''; }).join('')}
   ${(() => { const rv = store.get('lr_recent', []).map(byId).filter(Boolean).slice(0, 10); return rv.length ? `<section class="hsec"><div class="sec-h"><h2>Recently viewed</h2></div>${row(rv)}</section>` : ''; })()}
   <section class="hsec"><div class="sec-h"><h2>More to explore</h2></div>
   <div class="explore">
@@ -1031,6 +1031,9 @@ function bindCamp() {
   dots.forEach(b => b.onclick = () => go(+b.dataset.camp));
   t.addEventListener('scroll', () => { const i = Math.round(t.scrollLeft / Math.max(1, t.clientWidth)); dots.forEach((b, j) => b.classList.toggle('on', j === i)); }, { passive: true });
 }
+// Shop category tabs (design-polish): built from the categories that exist in the catalog.
+const SHOP_TABS = [['#/all', 'All', 'all'], ['#/s/new', 'New in', 's-new'], ...CATS.filter(c => P.some(p => p.category === c.id)).map(c => ['#/c/' + c.id, c.name, 'c-' + c.id]), ['#/s/women', 'Women', 's-women'], ['#/s/men', 'Men', 's-men'], ['#/s/kids', 'Kids', 's-kids']];
+const byIdSlugCat = slug => { const p = P.find(x => x.slug === slug); return p ? p.category : ''; };
 function render() {
   syncOrders();
   const h = location.hash.replace(/^#\/?/, ''); const [r, a] = h.split('/');
@@ -1057,7 +1060,7 @@ function render() {
     default: html = vNotFound();
   }
   main.innerHTML = html; document.title = title;
-  $('#chips').innerHTML = CHIPS.map(([id, name]) => `<a class="chip${chip === 's-' + id ? ' on' : ''}" href="#/s/${id}">${name}</a>`).join('');
+  $('#chips').innerHTML = SHOP_TABS.map(([href, name, key]) => { const on = key === 'all' ? (r === 'all' || chip === 'all') : key.startsWith('c-') ? (r === 'c' && chip === key.slice(2)) || (r === 'p' && byIdSlugCat(a) === key.slice(2)) : r !== 'p' && chip === key; return `<a class="chip${on ? ' on' : ''}" href="${href}"${on ? ' aria-current="page"' : ''}>${name}</a>`; }).join('');
   document.body.classList.toggle('on-pdp', r === 'p'); document.body.classList.toggle('on-cart', r === 'cart' && cart.length > 0);
   document.querySelectorAll('.bnav a').forEach(x => x.classList.toggle('on', x.dataset.nav === nav));
   if (r === 'p') bindProduct(a);

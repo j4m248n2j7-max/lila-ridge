@@ -55,7 +55,7 @@ const C15 = ['p14-cream','p14-lilac','p14-pink','p14-white','p19-blush','p19-sag
 const msm = st => `images/products/${st}-m-sm-${V12.includes(st) ? 'v12' : V10.includes(st) ? 'v10' : V9.includes(st) ? 'v9' : V7.includes(st) ? 'v7' : V5.includes(st) ? 'v5' : 'v4'}${HS.includes(st) ? '-hs' : C15.includes(st) ? '-c15' : C14.includes(st) ? '-c14' : B13.includes(st) ? '-b13' : ''}.webp`;
 const LOGO_FOR = { main: ['p01','p02','p09','p10','p13','p20','p26','p28','p31','p33','p36','p38'], stacked: ['p03','p04','p11','p21','p27','p30','p35'], badge: ['p18','p19','p24','p25','p29','p32'] };
 const wish = { get: () => { try { return JSON.parse(localStorage.getItem('lr_wish') || '[]'); } catch (e) { return []; } }, set: a => { try { localStorage.setItem('lr_wish', JSON.stringify(a)); } catch (e) {} } };
-const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.7 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4Z"/></svg>';
+const HEART = '<svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg>';
 const logoOf = id => Object.keys(LOGO_FOR).find(k => LOGO_FOR[k].includes(id)) || 'monogram';
 const CUR = {
   USD: { sym: '$', dp: 2, step: 0 }, EUR: { sym: '€', dp: 2, step: 0 }, GBP: { sym: '£', dp: 2, step: 0 },
@@ -209,12 +209,12 @@ function tags(p) {
   else if (p.shipsFrom === 'China') t.push('Ships from China');
   return t.length ? `<span class="tags">${t.map(x => `<span class="tag">${x}</span>`).join('')}</span>` : '';
 }
-const TRASH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';
+const TRASH = '<svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>';
 function card(p, cn, extra = '') {
   const c = cn ? (colorsOf(p).find(x => x.name === cn) || null) : null;
   const multi = (p.colors || []).length > 1; const on = wish.get().includes(p.id);
   return `<div class="card"><div class="tile"><a class="im" href="#/p/${p.slug}"><img src="${c ? c.thumb : p.thumb}" alt="${esc(p.name)}${c ? ' in ' + esc(c.name) : ''}" loading="lazy" width="384" height="512">${tags(p)}${matchBadge(p)}</a><button type="button" class="cwish${on ? ' on' : ''}" data-wish="${p.id}" aria-label="Save ${esc(p.name)}" aria-pressed="${on}">${HEART}</button></div>
-  <div class="b"><a class="n" href="#/p/${p.slug}">${esc(p.name)}</a><div class="pr-row"><span class="price">${fmt(priceIn(p))}</span><button type="button" class="cadd" data-qadd="${p.id}" aria-label="Add ${esc(p.name)} to bag" title="Add to bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>${multi ? `<div class="dots" aria-label="${p.colors.length} colours">${p.colors.map(c => `<i style="background:${c.hex}" title="${esc(c.name)}"></i>`).join('')}</div>` : ''}${extra}</div></div>`;
+  <div class="b"><a class="n" href="#/p/${p.slug}">${esc(p.name)}</a><div class="pr-row"><span class="price">${fmt(priceIn(p))}</span><button type="button" class="cadd" data-qadd="${p.id}" aria-label="Add ${esc(p.name)} to bag" title="Add to bag"><svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button></div>${multi ? `<div class="dots" aria-label="${p.colors.length} colours">${p.colors.map(c => `<i style="background:${c.hex}" title="${esc(c.name)}"></i>`).join('')}</div>` : ''}${extra}</div></div>`;
 }
 const row = (items, cols) => `<div class="hrow">${items.map((p, i) => card(p, cols && cols[i])).join('')}</div>`;
 
@@ -804,8 +804,8 @@ document.addEventListener('click', e => {
 
 /* ---------- v8: Saved + collections, plain-words search, orders & tracking ---------- */
 const ICON = {
-  plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
-  back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+  plus: '<svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
+  back: '<svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>',
 };
 // Collections live only in this browser (localStorage): [{ id, name, items: [productId] }]
 const colls = { get: () => store.get('lr_collections', []), set: v => store.set('lr_collections', v) };
@@ -950,7 +950,7 @@ function vSearch(q) {
   const r = q.trim() ? searchP(q) : null;
   const understood = r ? [...r.concepts.map(c => c.label), ...(r.aud ? [r.aud.label] : []), ...r.colours.map(c => c[0].toUpperCase() + c.slice(1)), ...r.words.map(w => '“' + w + '”'), ...(r.max != null ? ['Under ' + fmt(r.max)] : [])] : [];
   return `<div class="pg-hd"><h1>Search</h1></div>
-  <form class="big-search" id="sForm" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sq" type="search" value="${esc(q)}" placeholder="Try ‘something for autumn’" aria-label="Describe what you're looking for" autocomplete="off" enterkeyhint="search"></form>
+  <form class="big-search" id="sForm" role="search"><svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input id="sq" type="search" value="${esc(q)}" placeholder="Try ‘something for autumn’" aria-label="Describe what you're looking for" autocomplete="off" enterkeyhint="search"></form>
   ${!r ? `<p class="small">Type in your own words. We match your words to product types, colours and who it's for.</p>
     <div class="sugg">${S_SUGGEST.map(s => `<a class="chip" href="#/search/${encodeURIComponent(s)}">${esc(s)}</a>`).join('')}</div>
     <div class="sec-h"><h2>Browse</h2></div><div class="sugg">${CHIPS.map(([id, n]) => `<a class="chip" href="#/s/${id}">${n}</a>`).join('')}</div>`

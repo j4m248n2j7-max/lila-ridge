@@ -1,0 +1,158 @@
+/* =====================================================================
+   Lila Ridge — design polish (branch: design-polish)
+   Presentation only. Loaded after styles.css. No changes to prices, shipping or checkout logic.
+   ===================================================================== */
+
+@font-face{font-family:"Inter";src:url("../fonts/inter-latin-wght.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+:root{
+  --bg:#f6f6f7;--card:#fff;--ink:#1b1a1d;--muted:#5f5d64;--line:#e4e4e7;--tile:#ececee;
+  --accent:#b04a26;--accent-soft:#fbefe9;
+  --dark:#111113;
+  --r:14px;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --shadow-sm:0 1px 2px rgba(17,17,19,.05),0 0 0 1px rgba(17,17,19,.05);
+}
+
+body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-feature-settings:"cv11","ss01";color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+.price,.tot,.pr-row,.ab-price b,.l-price{font-variant-numeric:tabular-nums}
+h1,h2,h3{text-wrap:balance}
+::selection{background:#f3d9cc;color:var(--ink)}
+
+/* Lucide icons: one consistent stroke */
+svg.lucide{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hdr-ic svg.lucide,.cart-btn svg.lucide{width:23px;height:23px}
+.search svg.lucide,.big-search svg.lucide{width:18px;height:18px;flex:none;color:#5f5d64}
+.bnav a svg.lucide{width:23px;height:23px;stroke-width:1.9}
+.cwish svg.lucide{width:16px;height:16px}
+.cadd svg.lucide{width:17px;height:17px;stroke-width:2.2}
+.actbar .wish svg.lucide{width:22px;height:22px}
+.trash svg.lucide{width:17px;height:17px}
+.hdr-search{display:none}
+
+/* Focus visibility for keyboard users */
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:6px}
+.search input:focus-visible,.big-search input:focus-visible{outline:none}
+.search:focus-within,.big-search:focus-within{box-shadow:0 0 0 2px var(--ink)}
+
+/* ---------- announcement bar: dark, with a small warm accent ---------- */
+.ship-bar{background:var(--dark);color:#f4f4f5;font-size:12.5px;font-weight:500;letter-spacing:.005em}
+.ship-bar span:last-child{color:#ffb38f;font-weight:600}
+
+/* ---------- header ---------- */
+.hdr{background:rgba(255,255,255,.9);border-bottom:1px solid rgba(17,17,19,.06)}
+.logo img{height:42px}
+.search{background:#f1f1f3}
+.cur{background:#f1f1f3}
+.chip{background:#f1f1f3;transition:background-color .15s ease,color .15s ease}
+.chip.on{background:var(--dark)}
+@media (hover:hover){.chip:not(.on):hover{background:#e6e6e9}}
+
+/* ---------- hero ---------- */
+.camp-head h1,.camp-head h2,.camp-txt h1{letter-spacing:-.035em;font-weight:800}
+.camp-btn{color:var(--ink);font-weight:700;transition:background-color .18s var(--ease-out),color .18s var(--ease-out),transform .14s var(--ease-out)}
+.camp-btn:hover{background:var(--dark);color:#fff}
+.camp-btn:active{transform:scale(.97)}
+
+/* ---------- section headings ---------- */
+.sec-h h2{letter-spacing:-.025em}
+.sec-h a{transition:background-color .15s ease}
+
+/* ---------- start here ---------- */
+.start-here{background:#fff;border:1px solid var(--line);border-radius:18px;padding:4px 16px 16px;margin:18px 0 22px}
+.start-here .sec-h{margin-top:16px}
+.start-lead{color:var(--muted)}
+.start-ship{display:inline-flex;align-items:center;gap:5px;margin-top:7px;padding:3px 9px 3px 7px;border-radius:999px;background:#eaf5ee;color:#1d6b3a;font-size:12px;font-weight:600}
+.start-ship .pay-ic{width:14px;height:14px;flex:none}
+
+/* ---------- product cards ---------- */
+.card .im{border-radius:var(--r);box-shadow:inset 0 0 0 1px rgba(17,17,19,.04);transition:box-shadow .2s var(--ease-out)}
+.card .n{font-weight:500;color:#2a292d}
+.card .price{font-weight:700;letter-spacing:-.01em}
+.cadd{transition:background-color .15s ease,transform .14s var(--ease-out),color .15s ease}
+.cadd:active,.cwish:active{transform:scale(.92)}
+@media (hover:hover){
+  .card:hover .im{box-shadow:inset 0 0 0 1px rgba(17,17,19,.06),0 10px 24px -14px rgba(17,17,19,.35)}
+  .cadd:hover{background:var(--dark);color:#fff}
+}
+.card .tag{font-weight:600;color:#3f3f46}
+
+/* ---------- buttons: responsive press feedback ---------- */
+.btn,.actbar .add,.cobar .go,.camp-btn{transition:transform .14s var(--ease-out),background-color .18s ease,box-shadow .18s ease}
+.btn:active,.actbar .add:active,.cobar .go:active{transform:scale(.97)}
+.btn.gold,#payBtn{background:var(--dark)}
+#payBtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;font-size:16px}
+.pay-ic{width:18px;height:18px;flex:none}
+.secure-note{display:flex;align-items:flex-start;gap:6px;line-height:1.45;color:#3f3f46}
+.secure-note .pay-ic{width:16px;height:16px;margin-top:1px;color:#1d6b3a}
+#payBtn.btn.gold,#cobarBtn.cobar .go,.cobar .go,.drawer-ft .btn.gold{border-radius:999px}
+.cobar .go{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px}
+
+/* ---------- product page ---------- */
+.pdp h1{letter-spacing:-.03em}
+.sw,.sz{transition:border-color .15s ease,background-color .15s ease,transform .14s var(--ease-out)}
+.sz:active,.sw:active{transform:scale(.96)}
+.dl dt{font-weight:700}
+
+/* ---------- forms & checkout ---------- */
+.f input,.f select,.f textarea,.co input,.co select,.co textarea,.promo-row input{border:1px solid #d4d4d8;background:#fff;transition:border-color .15s ease,box-shadow .15s ease}
+.f input:focus,.f select:focus,.f textarea:focus,.promo-row input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(17,17,19,.1)}
+.box{background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(17,17,19,.03)}
+.box h2{letter-spacing:-.02em}
+.tot.big{letter-spacing:-.01em}
+
+/* Cart checkout bar: on wide screens the order summary already has the Pay button,
+   and the fixed bar covered the delivery form. Keep it for phones/tablets only. */
+@media (min-width:900px){
+  body.on-cart .cobar{display:none}
+  body.on-cart{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+
+/* ---------- trust row ---------- */
+.trust div{background:#fff;border:1px solid var(--line);line-height:1.5;color:#3f3f46}
+.trust b{color:var(--ink)}
+.trust-ic{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--accent-soft);color:var(--accent);margin-bottom:10px}
+.trust-ic svg{width:19px;height:19px}
+
+/* ---------- explore tiles ---------- */
+.explore a{background:#fff;border:1px solid var(--line);transition:border-color .18s ease,transform .18s var(--ease-out),box-shadow .18s ease}
+@media (hover:hover){.explore a:hover{border-color:#cfcfd4;transform:translateY(-2px);box-shadow:0 8px 20px -14px rgba(17,17,19,.3)}}
+
+/* ---------- footer: dark, matching the announcement bar ---------- */
+.ftr{background:var(--dark);color:#e7e7ea;border-radius:20px 20px 0 0;padding:36px 16px 32px;margin-top:40px}
+.ftr img{filter:none}
+.ftr a{color:#f4f4f5;font-weight:600}
+.ftr a:hover{text-decoration:underline;text-underline-offset:3px}
+.ftr .pay-note,.ftr .small,.ftr p{color:#b9b8bf}
+.ftr nav{gap:10px 18px}
+
+/* ---------- toast (Sonner-style: soft card, icon, rises into place) ---------- */
+.toast{display:flex;align-items:center;gap:8px;background:#1c1c1f;color:#fff;border-radius:14px;padding:11px 16px 11px 13px;font-weight:500;box-shadow:0 12px 32px -8px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.06);transform:translateX(-50%) translateY(12px) scale(.97);transition:opacity .25s ease,transform .35s var(--ease-out)}
+.toast.show{transform:translateX(-50%) translateY(0) scale(1)}
+.toast-ic{width:16px;height:16px;color:#7fd99a;stroke-width:2.4}
+
+/* ---------- drawer ---------- */
+.drawer{transition:transform .32s var(--ease-out)}
+
+/* ---------- mobile ---------- */
+@media (max-width:767px){
+  .hdr .search{display:none}
+  .hdr-search{display:grid;margin-left:auto}
+  .logo img{height:30px}
+}
+@media (max-width:899px){
+  /* Shorter gallery so the product name and price are visible above the sticky Add to Cart bar */
+  .pdp .gal{aspect-ratio:1/1}
+  .pdp > div:first-child > p.small{margin-bottom:4px}
+  /* Keep the "Start here" heading visible above the floating bottom nav on phones */
+  .camp-slide{max-height:calc(100svh - 360px);min-height:380px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .card:hover .im img,.explore a:hover{transform:none}
+}
+
+/* Narrow phones (320px): the cart/checkout grid could grow past the screen (pre-existing). */
+.co>*{min-width:0}
+.line>*{min-width:0}

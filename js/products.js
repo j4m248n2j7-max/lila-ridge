@@ -1569,15 +1569,15 @@ window.LR_PRODUCTS = [
   "color": "Light Blue",
   "description": "Flip flops with a 5/8 in (15 mm) textured EVA sole, polyester suede footbed printed with the Lila Ridge emblem, and a black PVC strap. Runs true to size (maker's chart).",
   "shipsFrom": "United States",
-  "image": "images/products/p23-blue-m-v7-c14-ed1.webp",
-  "thumb": "images/products/p23-blue-m-sm-v7-c14-ed1.webp",
+  "image": "images/products/p23-blue-m-v7-c14-ed2.webp",
+  "thumb": "images/products/p23-blue-m-sm-v7-c14-ed2.webp",
   "base": "Flip Flops — Generic brand",
   "colors": [
    {
     "name": "Light Blue",
     "hex": "#bcd7f0",
-    "image": "images/products/p23-blue-m-v7-c14-ed1.webp",
-    "thumb": "images/products/p23-blue-m-sm-v7-c14-ed1.webp",
+    "image": "images/products/p23-blue-m-v7-c14-ed2.webp",
+    "thumb": "images/products/p23-blue-m-sm-v7-c14-ed2.webp",
     "pimg": "images/products/p23-blue-c14.webp",
     "pthumb": "images/products/p23-blue-sm-c14.webp"
    }
